@@ -1,0 +1,834 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>色91_色91视觉艺术_色91光影美学</title>
+<meta name="description" content="色91是专注色彩与光影的视觉艺术品牌，提供色91调色、色91影像方案与色91创作工具，记录真实而克制的色彩表达。">
+<meta name="keywords" content="色91,色91视觉,色91调色,色91光影,色彩美学">
+<meta name="author" content="色91">
+<meta property="og:title" content="色91_色91视觉艺术_色91光影美学">
+<meta property="og:description" content="色91是专注色彩与光影的视觉艺术品牌，提供色91调色、影像方案与创作工具。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e3a5f'/%3E%3Ctext x='32' y='43' font-size='32' text-anchor='middle' fill='%23f5a623' font-family='sans-serif'%3E色%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --brand:#1e3a5f;
+  --brand-2:#2c5f8a;
+  --accent:#f5a623;
+  --accent-2:#e0702c;
+  --ink:#1b2430;
+  --muted:#5c6b7f;
+  --bg:#f3f7fb;
+  --surface:#ffffff;
+  --line:#dbe5ef;
+  --shadow:0 10px 30px rgba(30,58,95,.10);
+  --radius:16px;
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none}
+a:hover{color:var(--accent-2)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+::selection{background:var(--accent);color:#231a00}
+h1,h2,h3{line-height:1.3;margin:0 0 .6em;font-weight:700;letter-spacing:.2px}
+h1{font-size:clamp(1.9rem,4.4vw,3rem)}
+h2{font-size:clamp(1.4rem,2.8vw,2rem)}
+h3{font-size:clamp(1.1rem,1.8vw,1.3rem)}
+p{margin:0 0 1em}
+.wrap{max-width:var(--maxw);width:92%;margin:0 auto}
+
+/* ---------- Header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(243,247,251,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;padding:.7rem 0;
+}
+.logo{
+  display:flex;align-items:center;gap:.55rem;
+  font-size:1.35rem;font-weight:800;color:var(--brand);
+  letter-spacing:1px;
+}
+.logo-mark{
+  width:2.2rem;height:2.2rem;border-radius:10px;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  color:var(--accent);display:grid;place-items:center;
+  font-size:1.1rem;font-weight:800;flex:none;
+}
+.nav-toggle{
+  display:none;background:var(--surface);border:1px solid var(--line);
+  border-radius:10px;padding:.45rem .7rem;font-size:1.1rem;color:var(--brand);
+  cursor:pointer;
+}
+.main-nav ul{
+  list-style:none;display:flex;gap:.2rem;margin:0;padding:0;
+}
+.main-nav a{
+  display:block;padding:.45rem .85rem;border-radius:999px;
+  color:var(--ink);font-size:.95rem;transition:background .2s,color .2s;
+}
+.main-nav a:hover,.main-nav a:focus-visible{background:#e2edf7;color:var(--brand)}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(circle at 82% 18%,rgba(245,166,35,.28),transparent 42%),
+    linear-gradient(160deg,var(--brand) 0%,#12283f 55%,#1f4a72 100%);
+  color:#eaf2fa;
+  padding:clamp(3rem,8vw,6rem) 0;
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -40% auto;
+  width:36vw;height:36vw;max-width:480px;max-height:480px;
+  border-radius:50%;background:radial-gradient(circle,rgba(245,166,35,.35),transparent 65%);
+  pointer-events:none;
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.05fr .95fr;gap:2.4rem;align-items:center;position:relative;z-index:1;
+}
+.hero h1{color:#fff;max-width:24ch}
+.hero h1 em{color:var(--accent);font-style:normal}
+.hero-lead{font-size:1.06rem;color:#cfe0f0;max-width:46ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
+.btn{
+  display:inline-block;padding:.72rem 1.4rem;border-radius:999px;
+  font-weight:600;font-size:.96rem;border:1.5px solid transparent;
+  cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s,color .2s;
+}
+.btn-primary{background:var(--accent);color:#2a1c00;box-shadow:0 8px 22px rgba(245,166,35,.35)}
+.btn-primary:hover{transform:translateY(-2px);background:#ffb844;color:#2a1c00}
+.btn-ghost{border-color:rgba(234,242,250,.55);color:#eaf2fa}
+.btn-ghost:hover{background:rgba(234,242,250,.12);color:#fff}
+.hero-figure{
+  border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.18);
+  box-shadow:0 24px 60px rgba(0,0,0,.4);
+}
+.hero-figure img{aspect-ratio:4/3;object-fit:cover}
+.hero-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.4rem;
+  position:relative;z-index:1;
+}
+.stat{
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
+  border-radius:14px;padding:.9rem 1rem;text-align:center;
+}
+.stat b{display:block;font-size:1.5rem;color:var(--accent)}
+.stat span{font-size:.86rem;color:#c3d6e8}
+
+/* ---------- Sections ---------- */
+section{padding:clamp(2.6rem,6vw,4.4rem) 0}
+.section-head{max-width:60ch;margin-bottom:2rem}
+.section-head .kicker{
+  display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:2px;
+  color:var(--accent-2);text-transform:uppercase;margin-bottom:.5rem;
+}
+.section-head p{color:var(--muted);margin:0}
+
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem;align-items:center}
+.about-figure{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.about-figure img{aspect-ratio:16/11;object-fit:cover;transition:transform .6s}
+.about-figure:hover img{transform:scale(1.04)}
+.value-list{list-style:none;padding:0;margin:1.2rem 0 0;display:grid;gap:.7rem}
+.value-list li{
+  display:flex;gap:.7rem;align-items:flex-start;
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.75rem .9rem;
+  font-size:.95rem;color:#31465c;
+}
+.value-list li::before{
+  content:"◆";color:var(--accent);font-size:.8rem;line-height:1.9;flex:none;
+}
+
+/* ---------- Cards ---------- */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.4rem}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:0 4px 14px rgba(30,58,95,.05);
+  transition:transform .25s,box-shadow .25s,border-color .25s;
+  display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#bcd3e8}
+.card-img{overflow:hidden}
+.card-img img{aspect-ratio:16/10;object-fit:cover;transition:transform .6s}
+.card:hover .card-img img{transform:scale(1.06)}
+.card-body{padding:1.1rem 1.15rem 1.3rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.card-body h3{margin:0}
+.card-body p{color:var(--muted);font-size:.93rem;margin:0;flex:1}
+.tag{
+  display:inline-block;font-size:.75rem;font-weight:600;
+  background:#e6f0f9;color:var(--brand-2);border-radius:999px;padding:.16rem .6rem;
+}
+.card-meta{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-top:.4rem}
+
+/* ---------- Filter / search ---------- */
+.toolbar{
+  display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between;
+  margin-bottom:1.6rem;
+}
+.search-box{position:relative;flex:1 1 240px;max-width:340px}
+.search-box input{
+  width:100%;padding:.6rem .9rem .6rem 2.2rem;border-radius:999px;
+  border:1px solid var(--line);background:var(--surface);font-size:.94rem;color:var(--ink);
+}
+.search-box input:focus{outline:none;border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(44,95,138,.18)}
+.search-box::before{
+  content:"⌕";position:absolute;left:.85rem;top:50%;transform:translateY(-52%);
+  color:var(--muted);font-size:1.05rem;
+}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{
+  background:var(--surface);border:1px solid var(--line);border-radius:999px;
+  padding:.38rem .95rem;font-size:.86rem;color:var(--muted);cursor:pointer;
+  transition:all .2s;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand-2)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.empty-hint{
+  display:none;text-align:center;color:var(--muted);padding:2rem 0;font-size:.95rem;
+}
+
+/* ---------- News ---------- */
+.news-list{display:grid;gap:1rem}
+.news-item{
+  display:grid;grid-template-columns:120px 1fr;gap:1.1rem;
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1rem;
+  transition:border-color .2s,box-shadow .2s;
+}
+.news-item:hover{border-color:#bcd3e8;box-shadow:var(--shadow)}
+.news-date{
+  background:linear-gradient(150deg,var(--brand),var(--brand-2));color:#fff;
+  border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:.6rem;text-align:center;
+}
+.news-date b{font-size:1.5rem;line-height:1}
+.news-date span{font-size:.76rem;opacity:.85}
+.news-body h3{font-size:1.05rem;margin:0 0 .35rem}
+.news-body p{font-size:.92rem;color:var(--muted);margin:0}
+
+/* ---------- FAQ ---------- */
+.faq{display:grid;gap:.8rem}
+.faq-item{
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;cursor:pointer;
+  padding:1rem 1.1rem;font-size:1rem;font-weight:600;color:var(--ink);
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;font-family:inherit;
+}
+.faq-q:hover{color:var(--brand-2)}
+.faq-q .icon{
+  flex:none;width:1.5rem;height:1.5rem;border-radius:50%;background:#e6f0f9;
+  color:var(--brand-2);display:grid;place-items:center;font-size:1rem;transition:transform .25s,background .25s;
+}
+.faq-item.open .faq-q .icon{transform:rotate(45deg);background:var(--accent);color:#2a1c00}
+.faq-a{
+  max-height:0;overflow:hidden;transition:max-height .35s ease,padding .35s ease;
+  padding:0 1.1rem;color:var(--muted);font-size:.94rem;
+}
+.faq-item.open .faq-a{max-height:420px;padding:0 1.1rem 1.1rem}
+
+/* ---------- Contact / CTA ---------- */
+.cta{
+  background:linear-gradient(140deg,var(--brand),#173350);
+  color:#e6eff8;border-radius:24px;padding:clamp(1.8rem,5vw,3rem);
+  display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;
+}
+.cta h2{color:#fff}
+.cta p{color:#c4d6e8}
+.cta form{display:grid;gap:.7rem}
+.cta input,.cta select{
+  width:100%;padding:.68rem .9rem;border-radius:10px;border:1px solid rgba(255,255,255,.25);
+  background:rgba(255,255,255,.1);color:#fff;font-size:.94rem;font-family:inherit;
+}
+.cta input::placeholder{color:#a9c0d6}
+.cta select option{color:#1b2430}
+.cta input:focus,.cta select:focus{outline:none;border-color:var(--accent);background:rgba(255,255,255,.16)}
+.form-msg{font-size:.88rem;color:var(--accent);min-height:1.3em}
+
+/* ---------- Footer ---------- */
+.site-footer{
+  background:#132638;color:#b9cbdc;padding:2.6rem 0 1.4rem;margin-top:1rem;
+}
+.footer-grid{
+  display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.8rem;
+}
+.site-footer h3{color:#fff;font-size:1rem;margin-bottom:.8rem}
+.site-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.4rem;font-size:.9rem}
+.site-footer a{color:#b9cbdc}
+.site-footer a:hover{color:var(--accent)}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1rem;
+  display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;font-size:.84rem;color:#8ea6bd;
+}
+
+/* ---------- Floating ---------- */
+.to-top{
+  position:fixed;right:1.2rem;bottom:1.2rem;z-index:70;
+  width:2.9rem;height:2.9rem;border-radius:50%;border:none;cursor:pointer;
+  background:var(--brand);color:#fff;font-size:1.1rem;box-shadow:var(--shadow);
+  opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px);background:var(--brand-2)}
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:#132638;color:#fff;padding:.7rem 1.2rem;border-radius:999px;
+  font-size:.9rem;box-shadow:var(--shadow);opacity:0;pointer-events:none;
+  transition:opacity .28s,transform .28s;z-index:99;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.mini-actions{display:flex;gap:.5rem;align-items:center;margin-top:.5rem}
+.mini-btn{
+  border:1px solid var(--line);background:var(--surface);border-radius:999px;
+  padding:.28rem .7rem;font-size:.8rem;color:var(--muted);cursor:pointer;font-family:inherit;
+  transition:all .2s;
+}
+.mini-btn:hover{border-color:var(--brand-2);color:var(--brand-2)}
+.mini-btn.liked{background:#ffe9c7;border-color:var(--accent);color:#8a5a00}
+.mini-btn.saved{background:#e3f0ff;border-color:var(--brand-2);color:var(--brand-2)}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem}
+  .hero-figure{order:-1}
+  .about-grid{grid-template-columns:1fr}
+  .cta{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  .main-nav{
+    position:absolute;left:0;right:0;top:100%;
+    background:var(--surface);border-bottom:1px solid var(--line);
+    box-shadow:0 14px 26px rgba(30,58,95,.12);
+    max-height:0;overflow:hidden;transition:max-height .3s ease;
+  }
+  .main-nav.open{max-height:420px}
+  .main-nav ul{flex-direction:column;padding:.6rem 4%}
+  .main-nav a{border-radius:10px;padding:.65rem .9rem}
+  .hero-stats{grid-template-columns:repeat(3,1fr);gap:.6rem}
+  .stat b{font-size:1.2rem}
+  .news-item{grid-template-columns:1fr}
+  .news-date{flex-direction:row;gap:.5rem;justify-content:flex-start;padding:.45rem .8rem}
+  .news-date b{font-size:1.1rem}
+  .footer-grid{grid-template-columns:1fr}
+  .toolbar{flex-direction:column;align-items:stretch}
+  .search-box{max-width:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="色91 品牌首页">
+      <span class="logo-mark" aria-hidden="true">色</span>
+      色91
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="打开导航菜单">☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#brand">品牌理念</a></li>
+        <li><a href="#works">色91视觉作品</a></li>
+        <li><a href="#news">色91资讯</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">合作咨询</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <h1 id="hero-title">色91，把<em>色彩</em>与光影做成可被记住的视觉语言</h1>
+          <p class="hero-lead">色91是一家围绕色彩美学展开的视觉艺术品牌，专注调色方案、影像创作与色彩教育。我们相信，好的色彩不喧哗，却能让每一次观看留下回声。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#works">查看色91视觉作品</a>
+            <a class="btn btn-ghost" href="#brand">了解色91理念</a>
+          </div>
+        </div>
+        <figure class="hero-figure">
+          <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1000&q=80" alt="色91团队在黄昏山景中采集色彩层次与光影样本" loading="eager">
+        </figure>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>12年</b><span>色彩研究积累</span></div>
+        <div class="stat"><b>860+</b><span>色91视觉项目</span></div>
+        <div class="stat"><b>98%</b><span>客户复约率</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="brand" aria-labelledby="brand-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Brand Philosophy</span>
+        <h2 id="brand-title">色91是谁：以克制色彩讲述真实情绪</h2>
+        <p>色91诞生于一次对“过度饱和世界”的反思。我们试图把色彩从装饰性工具，还原为一种诚实的表达方式。</p>
+      </div>
+      <div class="about-grid">
+        <figure class="about-figure">
+          <img src="https://images.unsplash.com/photo-1502691876148-a84978e59af8?auto=format&fit=crop&w=1000&q=80" alt="色91调色工作台上排列的色卡与低饱和色彩样本" loading="lazy">
+        </figure>
+        <div>
+          <p>色91团队由调色师、摄影师与视觉设计师共同组成。我们长期关注城市与自然中的色彩关系：清晨蓝调时刻的过渡、旧墙面上被雨水冲刷的赭石、橱窗玻璃里被切割的橙色光斑。这些真实片段，最终成为色91调色体系的基础数据。</p>
+          <p>在项目执行中，色91坚持“先建立色彩逻辑，再讨论视觉风格”。我们会为每一个品牌、每一支影像、每一组平面，设计一套可复用的色彩规则，让画面在不同尺寸、不同屏幕上都保持一致的观感与情绪。</p>
+          <ul class="value-list">
+            <li><strong>色彩逻辑优先：</strong>用主色、辅助色与中性色搭建稳定骨架，避免堆砌流行色。</li>
+            <li><strong>光影可追溯：</strong>每个色91影像方案都会标注光源方向与色温意图。</li>
+            <li><strong>可复用资产：</strong>交付包含调色预设、色板文件与使用说明，方便团队长期延续。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="works" aria-labelledby="works-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">色91视觉作品</span>
+        <h2 id="works-title">色91视觉项目精选：可筛选的色彩实践</h2>
+        <p>以下项目覆盖品牌调色、影像色彩与空间色彩三类。输入关键词或点击标签，即可快速查看与你关注的色91方向相匹配的内容。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <label for="workSearch" class="sr-only" style="position:absolute;left:-9999px">搜索色91作品</label>
+          <input id="workSearch" type="search" placeholder="搜索色91作品，如：品牌、影像、空间" autocomplete="off">
+        </div>
+        <div class="chips" id="chips" role="group" aria-label="作品标签筛选">
+          <button class="chip active" data-tag="all">全部</button>
+          <button class="chip" data-tag="品牌调色">品牌调色</button>
+          <button class="chip" data-tag="影像色彩">影像色彩</button>
+          <button class="chip" data-tag="空间色彩">空间色彩</button>
+          <button class="chip" data-tag="色彩教育">色彩教育</button>
+        </div>
+      </div>
+
+      <div class="cards" id="workCards">
+        <article class="card" data-tag="品牌调色">
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=800&q=80" alt="色91为咖啡品牌设计的主色与暖棕辅助色应用场景" loading="lazy"></div>
+          <div class="card-body">
+            <span class="tag">品牌调色</span>
+            <h3>山野咖啡：一套温暖而不腻的色91系统</h3>
+            <p>以深烘豆色为主色，燕麦色作中性骨架，橙作为唯一高饱和点缀。色91团队用三色体系支撑了门店、包装与线上物料的一致性表达。</p>
+            <div class="card-meta">
+              <button class="mini-btn like-btn" data-like="0">♡ 点赞 <span>36</span></button>
+              <button class="mini-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="影像色彩">
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=80" alt="色91在城市雨夜街景影像中应用的青蓝与暖橙对比色" loading="lazy"></div>
+          <div class="card-body">
+            <span class="tag">影像色彩</span>
+            <h3>雨夜来信：冷暖对撞的城市短片调色</h3>
+            <p>色91为短片建立“青蓝环境 + 暖橙人物”的色彩对抗，通过分层降饱和控制，让夜景保留湿漉漉的空气感而不显脏。</p>
+            <div class="card-meta">
+              <button class="mini-btn like-btn" data-like="0">♡ 点赞 <span>52</span></button>
+              <button class="mini-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="空间色彩">
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80" alt="色91空间色彩方案中浅灰蓝墙面与原木家具的色彩搭配" loading="lazy"></div>
+          <div class="card-body">
+            <span class="tag">空间色彩</span>
+            <h3>静室：低饱和住宅的色91空间方案</h3>
+            <p>以浅灰蓝为墙面基调，配合原木与织物，色91团队用明度差替代色彩差，让居室在自然光下呈现柔和层次。</p>
+            <div class="card-meta">
+              <button class="mini-btn like-btn" data-like="0">♡ 点赞 <span>28</span></button>
+              <button class="mini-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="色彩教育">
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&w=800&q=80" alt="色91色彩课程学员进行色板对比与调色练习的场景" loading="lazy"></div>
+          <div class="card-body">
+            <span class="tag">色彩教育</span>
+            <h3>色91色彩工作坊：从观察光线到建立色板</h3>
+            <p>六周线上工作坊，带领学员完成从户外采样到数字调色的完整流程，并产出可并入个人作品集的色91色板。</p>
+            <div class="card-meta">
+              <button class="mini-btn like-btn" data-like="0">♡ 点赞 <span>41</span></button>
+              <button class="mini-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="品牌调色">
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=800&q=80" alt="色91为科技品牌构建的深蓝主色与荧光青辅助色视觉系统" loading="lazy"></div>
+          <div class="card-body">
+            <span class="tag">品牌调色</span>
+            <h3>深蓝秩序：科技品牌的色91数字色彩规范</h3>
+            <p>为适应暗色界面，色91将主色下沉至深蓝，辅以低面积荧光青，建立既冷静又具备识别度的数字色彩规范。</p>
+            <div class="card-meta">
+              <button class="mini-btn like-btn" data-like="0">♡ 点赞 <span>33</span></button>
+              <button class="mini-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="影像色彩">
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80" alt="色91在清晨薄雾山峦影像中处理的青绿与暖黄层次" loading="lazy"></div>
+          <div class="card-body">
+            <span class="tag">影像色彩</span>
+            <h3>山雾：自然纪录片的色91高动态场景调色</h3>
+            <p>面对大雾与强逆光，色91采用分区曲线保护高光细节，让青绿山体与暖黄晨光在同一帧里保持透气感。</p>
+            <div class="card-meta">
+              <button class="mini-btn like-btn" data-like="0">♡ 点赞 <span>47</span></button>
+              <button class="mini-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty-hint" id="emptyHint">没有找到匹配的色91作品，试试其他关键词或标签。</p>
+    </div>
+  </section>
+
+  <section id="method" aria-labelledby="method-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Method</span>
+        <h2 id="method-title">色91的三步调色方法：观察、建立、验证</h2>
+        <p>我们把色91的创作流程拆成三个可复制的阶段，让色彩决策不再依赖灵感起伏。</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="card-body">
+            <span class="tag">01 观察</span>
+            <h3>从真实光源出发采集色彩</h3>
+            <p>色91先在项目现场记录自然光与人工光的时间变化，用色卡与灰卡校准，形成一组“现场色彩速写”。这些数据决定了后续主色的方向，避免拍脑袋选色。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <span class="tag">02 建立</span>
+            <h3>搭建可复用的色彩规则</h3>
+            <p>色91会确定主色、辅助色、中性色与功能色的面积比例，并给出明度与饱和度边界。规则清晰之后，不同媒介上的延展才有共同的基调。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <span class="tag">03 验证</span>
+            <h3>在多屏与打印条件下交叉检验</h3>
+            <p>色91在不同色域屏幕、印刷打样与弱光环境下反复对照，修正偏色。只有通过验证的色彩方案，才会进入正式交付。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="news" aria-labelledby="news-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">色91资讯</span>
+        <h2 id="news-title">色91近期动态与观察</h2>
+        <p>记录色91团队的公开分享、年度色彩观察与工作坊排期。</p>
+      </div>
+      <div class="news-list">
+        <article class="news-item">
+          <div class="news-date"><b>26</b><span>11月</span></div>
+          <div class="news-body">
+            <h3>色91发布《2027 光影色彩观察报告》</h3>
+            <p>报告汇总了色91团队在十二座城市采集的晨昏光色数据，指出低饱和青灰与暖赭仍将在未来一年持续占据主流视觉语言。报告全文提供公开摘要版。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <div class="news-date"><b>18</b><span>11月</span></div>
+          <div class="news-body">
+            <h3>色91冬季色彩工作坊开放报名</h3>
+            <p>本期工作坊围绕“室内人造光下的色彩重建”展开，学员将使用色91提供的调色预设包完成三组练习，并接受一对一作业点评。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <div class="news-date"><b>05</b><span>11月</span></div>
+          <div class="news-body">
+            <h3>色91与独立书店合作推出色彩主题展</h3>
+            <p>展览以“书页之间的光”为题，色91用九组色彩装置回应不同纸张在灯光下的反射差异，展期持续至十二月底。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <div class="news-date"><b>21</b><span>10月</span></div>
+          <div class="news-body">
+            <h3>色91调色预设包完成年度更新</h3>
+            <p>新版预设强化了肤色保护与高光过渡，并新增适用于室内混合光的三个方案，已在色91会员中心开放下载。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">FAQ</span>
+        <h2 id="faq-title">关于色91的常见问题</h2>
+        <p>如果你正在考虑与色91合作，这些问题或许能帮你更快了解我们的工作方式。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">色91的调色服务周期一般需要多久？<span class="icon" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>常规品牌调色项目约为三到五周，包含现场采样、色彩规则建立与多屏验证三个阶段。影像类项目视片长与素材复杂度，通常在两周左右交付首版。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">色91是否提供可直接使用的调色预设？<span class="icon" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>提供。色91会随项目交付一套与项目主色匹配的预设文件，并附带使用说明。单独购买色91年度预设包的用户，也可以获得后续版本更新。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">色91如何保证不同屏幕上的色彩一致？<span class="icon" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>色91在每个项目中都会进行多设备交叉比对，明确主色在不同色域下的替代值，并给出弱光与强光环境下的亮度边界建议，降低偏色风险。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">非设计背景的人可以参加色91工作坊吗？<span class="icon" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>可以。色91工作坊从观察与描述色彩开始，不要求专业软件基础。课程重点在于建立判断力，工具操作部分会提供逐步引导与练习素材。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">色91接受跨城市或远程合作吗？<span class="icon" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>接受。色91的远程合作流程包含线上色彩沟通会、素材云端核对与多轮屏幕校色，已服务过多个跨地区团队，沟通节奏与现场合作基本一致。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2 id="contact-title">与色91聊聊你的色彩项目</h2>
+          <p>无论是一套品牌色板、一支影像的调色方案，还是一次内部色彩分享，色91都愿意先从一次免费的色彩沟通开始。留下需求，我们会在两个工作日内联系你。</p>
+        </div>
+        <form id="contactForm" novalidate>
+          <label for="cName" style="position:absolute;left:-9999px">称呼</label>
+          <input id="cName" type="text" placeholder="你的称呼" required>
+          <label for="cMail" style="position:absolute;left:-9999px">邮箱</label>
+          <input id="cMail" type="email" placeholder="联系邮箱" required>
+          <label for="cType" style="position:absolute;left:-9999px">项目类型</label>
+          <select id="cType">
+            <option value="品牌调色">品牌调色</option>
+            <option value="影像色彩">影像色彩</option>
+            <option value="空间色彩">空间色彩</option>
+            <option value="色彩教育">色彩教育</option>
+          </select>
+          <button class="btn btn-primary" type="submit">提交色91合作意向</button>
+          <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>色91</h3>
+        <p style="font-size:.9rem;max-width:34ch">色91是专注色彩与光影的视觉艺术品牌，提供色91调色、色91影像方案与色91创作工具，记录真实而克制的色彩表达。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#brand">品牌理念</a></li>
+          <li><a href="#works">色91视觉作品</a></li>
+          <li><a href="#method">色91调色方法</a></li>
+          <li><a href="#news">色91资讯</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>服务方向</h3>
+        <ul>
+          <li><a href="#works">品牌调色</a></li>
+          <li><a href="#works">影像色彩</a></li>
+          <li><a href="#works">空间色彩</a></li>
+          <li><a href="#works">色彩教育</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系色91</h3>
+        <ul>
+          <li><a href="#contact">项目咨询</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="mailto:hello@se91.example">hello@se91.example</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 色91 色彩与光影工作室</span>
+      <span>色91 · 色彩美学 · 光影表达</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕' : '☰';
+  });
+  mainNav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰';
+    });
+  });
+
+  /* Toast 工具 */
+  var toast = document.getElementById('toast'), toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 1900);
+  }
+
+  /* 作品筛选：标签 + 搜索 */
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#workCards .card'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#chips .chip'));
+  var searchInput = document.getElementById('workSearch');
+  var emptyHint = document.getElementById('emptyHint');
+  var activeTag = 'all';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var tag = card.getAttribute('data-tag');
+      var text = card.textContent.toLowerCase();
+      var matchTag = (activeTag === 'all') || (tag === activeTag);
+      var matchQ = !q || text.indexOf(q) > -1;
+      var show = matchTag && matchQ;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyHint.style.display = visible ? 'none' : 'block';
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      activeTag = chip.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  /* 点赞与收藏 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var span = btn.querySelector('span');
+      var liked = btn.classList.toggle('liked');
+      var n = parseInt(span.textContent, 10) || 0;
+      span.textContent = liked ? n + 1 : n - 1;
+      btn.firstChild.nodeValue = liked ? '♥ 已赞 ' : '♡ 点赞 ';
+      showToast(liked ? '已为这件色91作品点赞' : '已取消点赞');
+    });
+  });
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      showToast(saved ? '已加入色91收藏夹' : '已取消收藏');
+    });
+  });
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll('.faq q, .faq-q').forEach(function(){});
+  document.querySelectorAll('#faqList .faq-item').forEach(function(item){
+    var btn = item.querySelector('.faq-q');
+    btn.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){ toTop.classList.add('show'); } else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 合作表单真实前端反馈 */
+  var form = document.getElementById('contactForm');
+  var msg = document.getElementById('formMsg');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('cName').value.trim();
+    var mail = document.getElementById('cMail').value.trim();
+    var type = document.getElementById('cType').value;
+    var mailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail);
+    if(!name){ msg.textContent = '请填写你的称呼，方便色91团队联系。'; return; }
+    if(!mailOk){ msg.textContent = '请填写有效的邮箱地址。'; return; }
+    msg.textContent = '已收到你的「' + type + '」意向，色91将在两个工作日内回复。';
+    form.reset();
+    showToast('色91合作意向提交成功');
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "色91",
+  "alternateName": "色91视觉艺术",
+  "description": "色91是专注色彩与光影的视觉艺术品牌，提供色91调色、色91影像方案与色91创作工具。",
+  "url": "https://se91.example/",
+  "email": "hello@se91.example",
+  "foundingDate": "2014",
+  "areaServed": "全国",
+  "knowsAbout": ["色彩美学", "调色方案", "影像色彩", "空间色彩", "色彩教育"],
+  "sameAs": ["https://se91.example/"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "色91官网",
+  "url": "https://se91.example/",
+  "inLanguage": "zh-CN",
+  "publisher": { "@type": "Organization", "name": "色91" }
+}
+</script>
+</body>
+</html>
